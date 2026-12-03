@@ -1,0 +1,88 @@
+@startuml diagrama_clases
+' Diagrama de clases del patrón Prototype (GoF) aplicado a la apertura de semestre.
+title Patrón Prototype - Apertura de semestre en la plataforma universitaria
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+left to right direction
+
+' ---------- Rol: Prototype (interfaz) ----------
+interface Prototipo<T> <<Prototype>> {
+  + clonar() : T
+}
+
+' ---------- Rol: administrador de prototipos ----------
+class "RegistroPrototipos<T extends Prototipo<T>>" as RegistroPrototipos <<Registro de prototipos>> {
+  - prototipos : Map<String, T>
+  + registrar(clave : String, prototipo : T) : void
+  + crear(clave : String) : T
+  + claves() : Set<String>
+}
+
+' ---------- Rol: Client ----------
+class AperturaSemestre <<Client>> {
+  - registro : RegistroPrototipos<PlantillaCurso>
+  + abrirCurso(clavePlantilla : String, periodo : String, docente : String) : PlantillaCurso
+  + abrirSemestre(periodo : String, solicitudes : List<Solicitud>) : List<PlantillaCurso>
+}
+
+' ---------- Rol: ConcretePrototype ----------
+class PlantillaCurso <<ConcretePrototype>> {
+  - clave : String
+  - nombre : String
+  - creditos : int
+  - docente : String
+  - periodo : String
+  + clonar() : PlantillaCurso
+  + agregarUnidad(unidad : UnidadTematica) : void
+  + agregarEvaluacion(evaluacion : Evaluacion) : void
+  + validarPonderacion() : void
+}
+
+class Evaluacion <<ConcretePrototype>> {
+  - nombre : String
+  - ponderacion : int
+  + clonar() : Evaluacion
+  + setPonderacion(ponderacion : int) : void
+}
+
+class Horario <<ConcretePrototype>> {
+  - sesiones : List<SesionClase>
+  + clonar() : Horario
+  + agregarSesion(sesion : SesionClase) : void
+  + cambiarAula(dia : DayOfWeek, aula : String) : void
+}
+
+' ---------- Objetos inmutables (se comparten) ----------
+class UnidadTematica <<record>> {
+  + titulo : String
+  + horas : int
+}
+
+class SesionClase <<record>> {
+  + dia : DayOfWeek
+  + inicio : LocalTime
+  + fin : LocalTime
+  + aula : String
+}
+
+Prototipo <|.. PlantillaCurso
+Prototipo <|.. Evaluacion
+Prototipo <|.. Horario
+
+RegistroPrototipos ..> Prototipo : <<usa>> clonar()
+AperturaSemestre --> RegistroPrototipos : pide copias por clave
+AperturaSemestre ..> PlantillaCurso : configura la copia
+
+PlantillaCurso *-- "1..*" Evaluacion : copia profunda
+PlantillaCurso *-- "1" Horario : copia profunda
+PlantillaCurso o-- "*" UnidadTematica : se comparte (inmutable)
+Horario o-- "*" SesionClase : se comparte (inmutable)
+
+note right of PlantillaCurso
+  El constructor de copia:
+  - copia por valor String e int
+  - comparte UnidadTematica
+  - clona cada Evaluacion
+  - clona el Horario
+end note
+@enduml

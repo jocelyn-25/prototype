@@ -1,0 +1,38 @@
+@startuml diagrama_secuencia
+' Diagrama de secuencia del caso de uso: abrir un curso del semestre 2027-1 copiando la plantilla.
+title Secuencia: abrir un curso del semestre 2027-1 copiando un prototipo
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+actor "Coordinador académico" as coordinador
+participant "AperturaSemestre\n<<Client>>" as apertura
+participant "RegistroPrototipos" as registro
+participant "modelo : PlantillaCurso\n<<ConcretePrototype>>" as modelo
+participant "copia : PlantillaCurso" as copia
+
+coordinador -> apertura : abrirCurso("patrones-diseno", "2027-1", "Dra. Ramírez")
+activate apertura
+
+apertura -> registro : crear("patrones-diseno")
+activate registro
+
+registro -> modelo : clonar()
+activate modelo
+modelo -> modelo : copia profunda:\nclona cada Evaluacion y el Horario,\ncomparte las UnidadTematica inmutables
+modelo --> registro : copia
+deactivate modelo
+
+registro --> apertura : copia
+deactivate registro
+
+apertura -> copia : setPeriodo("2027-1")
+apertura -> copia : setDocente("Dra. Ramírez")
+apertura -> copia : validarPonderacion()
+apertura --> coordinador : copia lista para usar
+deactivate apertura
+
+note over modelo, copia
+  Modificar la copia nunca cambia el modelo,
+  y el cliente nunca ejecutó "new PlantillaCurso".
+end note
+@enduml

@@ -1,0 +1,67 @@
+classDiagram
+    direction LR
+    class Prototipo~T~ {
+        <<Prototype>>
+        +clonar() T
+    }
+    class RegistroPrototipos~T~ {
+        <<Registro de prototipos>>
+        -Map prototipos
+        +registrar(String, T) void
+        +crear(String) T
+        +claves() Set
+    }
+    class AperturaSemestre {
+        <<Client>>
+        -RegistroPrototipos registro
+        +abrirCurso(String, String, String) PlantillaCurso
+        +abrirSemestre(String, List) List
+    }
+    class PlantillaCurso {
+        <<ConcretePrototype>>
+        -String clave
+        -String nombre
+        -int creditos
+        -String docente
+        -String periodo
+        +clonar() PlantillaCurso
+        +agregarUnidad(UnidadTematica) void
+        +agregarEvaluacion(Evaluacion) void
+        +validarPonderacion() void
+    }
+    class Evaluacion {
+        <<ConcretePrototype>>
+        -String nombre
+        -int ponderacion
+        +clonar() Evaluacion
+        +setPonderacion(int) void
+    }
+    class Horario {
+        <<ConcretePrototype>>
+        -List sesiones
+        +clonar() Horario
+        +agregarSesion(SesionClase) void
+        +cambiarAula(DayOfWeek, String) void
+    }
+    class UnidadTematica {
+        <<record inmutable>>
+        String titulo
+        int horas
+    }
+    class SesionClase {
+        <<record inmutable>>
+        DayOfWeek dia
+        LocalTime inicio
+        LocalTime fin
+        String aula
+    }
+    Prototipo <|.. PlantillaCurso
+    Prototipo <|.. Evaluacion
+    Prototipo <|.. Horario
+    RegistroPrototipos ..> Prototipo : usa clonar()
+    AperturaSemestre --> RegistroPrototipos : pide copias por clave
+    AperturaSemestre ..> PlantillaCurso : configura la copia
+    PlantillaCurso *-- Evaluacion : copia profunda
+    PlantillaCurso *-- Horario : copia profunda
+    PlantillaCurso o-- UnidadTematica : se comparte
+    Horario o-- SesionClase : se comparte

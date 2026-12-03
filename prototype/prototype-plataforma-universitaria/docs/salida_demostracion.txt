@@ -1,0 +1,10 @@
+=== Prototype: apertura de semestre en la plataforma universitaria ===
+Curso abierto: ISC-301 - Patrones de diseño | 2027-1 | docente: Dra. Ramírez | unidades: 2 | evaluaciones: [Proyecto (40%), Examen final (40%), Tareas (20%)] | horario: 2 sesiones, 4.0 h/semana
+Curso abierto: ISC-301 - Patrones de diseño | 2027-1 | docente: Mtro. Hernández | unidades: 2 | evaluaciones: [Proyecto (40%), Examen final (40%), Tareas (20%)] | horario: 2 sesiones, 4.0 h/semana
+
+--- Después de modificar solo la segunda copia ---
+Primera copia   : proyecto = Proyecto (40%), lunes en Aula 12
+Segunda copia   : proyecto = Proyecto (50%), lunes en Laboratorio 3
+Prototipo origen: proyecto = Proyecto (40%), lunes en Aula 12
+¿Se compartieron las unidades inmutables? true
+¿Se compartió el objeto Evaluacion mutable? false

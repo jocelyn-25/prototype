@@ -1,0 +1,49 @@
+
+Suite: Clonación mediante la interfaz Prototipo
+  [OK]    Las clases del dominio implementan la interfaz Prototipo
+  [OK]    Un cliente genérico clona sin conocer la clase concreta
+  [OK]    La copia es un objeto distinto al original
+  [OK]    La copia conserva los atributos simples
+  [OK]    La copia conserva las unidades, evaluaciones y horario
+  [OK]    La copia es igual por contenido y tiene el mismo hashCode
+  [OK]    Clonar no modifica el prototipo
+  [OK]    Se puede clonar una copia (copia de copia) conservando los valores
+
+Suite: Independencia de la copia y estado mutable anidado
+  [OK]    Cambiar docente y periodo de la copia no cambia el original
+  [OK]    Agregar una unidad a la copia no cambia la lista del original
+  [OK]    Agregar una evaluación a la copia no cambia la lista del original
+  [OK]    Nivel 1 mutable: cambiar una evaluación de la copia no afecta al original
+  [OK]    Nivel 2 mutable: agregar una sesión al horario de la copia no afecta al original
+  [OK]    Nivel 2 mutable: cambiar el aula en la copia no cambia el aula del original
+  [OK]    Independencia inversa: cambiar el original después de clonar no afecta a la copia
+  [OK]    Dos copias del mismo prototipo son independientes entre sí
+  [OK]    Copia profunda en objetos mutables y compartición en objetos inmutables
+  [OK]    Las vistas de lista no permiten modificar la copia por la puerta de atrás
+
+Suite: Registro de prototipos y cliente desacoplado
+  [OK]    El registro entrega una copia nueva en cada solicitud
+  [OK]    El registro guarda su propia copia: cambiar el modelo externo no lo altera
+  [OK]    Modificar lo que entrega el registro no cambia los pedidos siguientes
+  [OK]    El registro rechaza claves inexistentes, duplicadas y valores nulos
+  [OK]    El registro funciona con cualquier clase que implemente Prototipo
+  [OK]    Las claves del registro se listan en orden alfabético
+  [OK]    AperturaSemestre abre cursos copiando la plantilla con periodo y docente
+  [OK]    Ajustar un curso abierto no afecta a otros cursos ni a la plantilla registrada
+  [OK]    No se abre un curso cuyas evaluaciones no suman 100 %
+  [OK]    AperturaSemestre exige un registro
+
+Suite: Comportamiento de los atributos relevantes
+  [OK]    La ponderación de una evaluación debe estar entre 0 y 100
+  [OK]    Los datos de una unidad temática se validan
+  [OK]    Los datos de la plantilla de curso se validan
+  [OK]    Las evaluaciones del prototipo y de la copia suman 100 % y validan igual
+  [OK]    Buscar una evaluación inexistente falla con un mensaje claro
+  [OK]    Una sesión debe terminar después de empezar y tener aula
+  [OK]    El horario rechaza sesiones empalmadas, también en la copia
+  [OK]    El horario calcula las horas por semana
+  [OK]    Cambiar el aula afecta solo a las sesiones de ese día
+  [OK]    Una copia modificada deja de ser igual al original (equals por contenido)
+  [OK]    toString de la plantilla muestra clave, periodo y docente
+
+Resultado: 39 pruebas, 39 exitosas, 0 fallidas.

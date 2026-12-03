@@ -1,0 +1,23 @@
+sequenceDiagram
+    actor U as Coordinador académico
+    participant A as AperturaSemestre (Client)
+    participant R as RegistroPrototipos
+    participant M as modelo : PlantillaCurso (ConcretePrototype)
+    participant C as copia : PlantillaCurso
+    U->>A: abrirCurso("patrones-diseno", "2027-1", "Dra. Ramírez")
+    activate A
+    A->>R: crear("patrones-diseno")
+    activate R
+    R->>M: clonar()
+    activate M
+    M->>M: copia profunda<br/>(clona Evaluacion y Horario,<br/>comparte lo inmutable)
+    M-->>R: copia
+    deactivate M
+    R-->>A: copia
+    deactivate R
+    A->>C: setPeriodo("2027-1")
+    A->>C: setDocente("Dra. Ramírez")
+    A->>C: validarPonderacion()
+    A-->>U: copia lista para usar
+    deactivate A
+    Note over R,C: Modificar la copia nunca cambia el modelo.<br/>El cliente nunca ejecutó new PlantillaCurso.
